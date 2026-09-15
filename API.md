@@ -282,6 +282,9 @@ The important pattern is that **sections are represented by `SectionScheme` inst
 
 # Compatibility between modules
 
+> [!CAUTION]
+> This section is outdated! It's only valid for hitori versions `1.x.x`.
+
 1. **Hard dependency**: Module A depends on module B. If module B is not present, module A will not start. Module A will only enable after module B is enabled. However, accessing module B classes inside module A's enable method is **not safe**.
 2. **Optional dependency**: Module A can work without module B, but when B is present, module A wants to execute additional logic. In this case, module A can register an `enable hook` — logic that will execute once module B is enabled.
 3. **Handling enable hooks**: Module B can handle other modules' enable hooks using `CompletableFuture` present in `EnableContext` by the name `enableHooksFuture`. This future is completed once all enable hooks from other modules has finished executing. It is also completed when no enable hooks is present.
